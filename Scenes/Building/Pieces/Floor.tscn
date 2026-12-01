@@ -1,16 +1,30 @@
 [gd_scene format=3 uid="uid://btuc8j4krgst"]
 
-[ext_resource type="Texture2D" uid="uid://sa18fg8f8gbr" path="res://Assets/Materials/wood.jpg" id="1_akdii"]
+[ext_resource type="Shader" uid="uid://ww0yjx0qxwf8" path="res://shaders/cel_outline.gdshader" id="1_lw14a"]
+[ext_resource type="Shader" uid="uid://dm5vwrl7rsp6k" path="res://shaders/cel_shading.gdshader" id="2_puqfa"]
+[ext_resource type="Texture2D" uid="uid://7bjmcdliic6i" path="res://shaders/file_000000001208820ebf625c5c473172fd.png" id="3_puqfa"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hveh7"]
-diffuse_mode = 3
-specular_mode = 1
-albedo_texture = ExtResource("1_akdii")
-uv1_scale = Vector3(0.4, 0.4, 0.4)
-uv1_triplanar = true
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_puqfa"]
+render_priority = 0
+shader = ExtResource("1_lw14a")
+shader_parameter/outline_color = Color(0.05, 0.05, 0.1, 1)
+shader_parameter/outline_width = 0.02000000095
+shader_parameter/use_normals = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lw14a"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_puqfa")
+shader = ExtResource("2_puqfa")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("3_puqfa")
+shader_parameter/shadow_color = Color(0.45, 0.4, 0.6, 1)
+shader_parameter/light_threshold = 0.3
+shader_parameter/softness = 0.02
+shader_parameter/midtone_strength = 0.0
 
 [sub_resource type="BoxMesh" id="BoxMesh_g7jgj"]
-material = SubResource("StandardMaterial3D_hveh7")
+lightmap_size_hint = Vector2i(34, 24)
+material = SubResource("ShaderMaterial_lw14a")
 size = Vector3(3, 0.3, 3)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kfx5d"]
@@ -23,4 +37,3 @@ mesh = SubResource("BoxMesh_g7jgj")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1820655425]
 shape = SubResource("BoxShape3D_kfx5d")
-

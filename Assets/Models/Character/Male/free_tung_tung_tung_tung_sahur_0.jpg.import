@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cncr8p58c6cl"
 path.s3tc="res://.godot/imported/free_tung_tung_tung_tung_sahur_0.jpg-754b1990f30c5ed7a611b951dc97094d.s3tc.ctex"
+path.etc2="res://.godot/imported/free_tung_tung_tung_tung_sahur_0.jpg-754b1990f30c5ed7a611b951dc97094d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Assets/Models/Character/Male/free_tung_tung_tung_tung_sahur_0.jpg"
-dest_files=["res://.godot/imported/free_tung_tung_tung_tung_sahur_0.jpg-754b1990f30c5ed7a611b951dc97094d.s3tc.ctex"]
+dest_files=["res://.godot/imported/free_tung_tung_tung_tung_sahur_0.jpg-754b1990f30c5ed7a611b951dc97094d.s3tc.ctex", "res://.godot/imported/free_tung_tung_tung_tung_sahur_0.jpg-754b1990f30c5ed7a611b951dc97094d.etc2.ctex"]
 
 [params]
 

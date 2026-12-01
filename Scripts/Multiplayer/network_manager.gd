@@ -189,7 +189,6 @@ func spawn_player(id: int, spawn_slot: int) -> void:
 		return
 	player.name = str(id)
 	player.owner_peer_id = id
-	player.display_name = get_player_name(id)
 	player.set_multiplayer_authority(SERVER_ID, true)
 	spawn_slots[id] = spawn_slot
 	player.position = _spawn_position(spawn_slot)

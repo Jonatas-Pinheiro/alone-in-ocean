@@ -17,6 +17,7 @@ const ROTATION_STEP := PI / 2.0
 var preview: Node3D
 var preview_mesh: MeshInstance3D
 var preview_box: BoxMesh
+var outline_post_process: MeshInstance3D
 
 var can_build := false
 var preview_material: StandardMaterial3D
@@ -39,6 +40,7 @@ func _ready() -> void:
 		return
 
 	_create_preview()
+	_create_outline_post_process()
 
 
 func _process(_delta: float) -> void:
@@ -379,3 +381,38 @@ func _set_preview_color() -> void:
 		preview_material.albedo_color = Color(0, 1, 0, 0.4)
 	else:
 		preview_material.albedo_color = Color(1, 0, 0, 0.4)
+
+
+func _create_outline_post_process() -> void:
+	var outline_shader := load(
+        "res://shaders/outline_screen.gdshader"
+	) as Shader
+
+	if outline_shader == null:
+		push_error(
+            "BuildingSystem: shader de contorno não encontrado."
+		)
+		return
+
+	var quad_mesh := QuadMesh.new()
+	quad_mesh.size = Vector2(2.0, 2.0)
+	quad_mesh.flip_faces = true
+
+	outline_post_process = MeshInstance3D.new()
+	outline_post_process.name = "OutlinePostProcess"
+	outline_post_process.mesh = quad_mesh
+
+	outline_post_process.position = Vector3(0, 0, -1.0)
+	outline_post_process.extra_cull_margin = 1000.0
+	outline_post_process.cast_shadow = \
+		GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+	outline_post_process.layers = camera.cull_mask
+
+	var outline_material := ShaderMaterial.new()
+	outline_material.shader = outline_shader
+	outline_material.render_priority = 127
+
+	outline_post_process.material_override = outline_material
+
+	camera.add_child(outline_post_process)

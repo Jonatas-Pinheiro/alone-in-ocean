@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cxk30r2hno2jx"
 path.s3tc="res://.godot/imported/pattern_83.svg-cf36f978b73b6b4f2b97abb4178821bb.s3tc.ctex"
+path.etc2="res://.godot/imported/pattern_83.svg-cf36f978b73b6b4f2b97abb4178821bb.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://kenney_pattern-pack/Vector/pattern_83.svg"
-dest_files=["res://.godot/imported/pattern_83.svg-cf36f978b73b6b4f2b97abb4178821bb.s3tc.ctex"]
+dest_files=["res://.godot/imported/pattern_83.svg-cf36f978b73b6b4f2b97abb4178821bb.s3tc.ctex", "res://.godot/imported/pattern_83.svg-cf36f978b73b6b4f2b97abb4178821bb.etc2.ctex"]
 
 [params]
 

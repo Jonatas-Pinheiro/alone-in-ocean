@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://c4ihnxr1372i8"]
+
+[ext_resource type="Theme" uid="uid://bavfffkxnuexq" path="res://Scenes/UI/minimal_dark_theme.tres" id="1_8bgxp"]
+
+[node name="Slot" type="Button" unique_id=2133863407]
+custom_minimum_size = Vector2(72, 72)
+focus_mode = 0
+theme = ExtResource("1_8bgxp")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=1919681012]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Number" type="Label" parent="." unique_id=914957513]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -8.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 2
+vertical_alignment = 2

@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://oevs5pxp4ugb"]
+
+[ext_resource type="Script" uid="uid://hdxfxrvfn420" path="res://notification.gd" id="1_db016"]
+
+[sub_resource type="Animation" id="Animation_pfrp7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_3w3rg"]
+resource_name = "life"
+length = 3.5000000000000004
+markers = [{
+"color": Color(1, 1, 1, 1),
+"name": &"new_marker_2",
+"time": 0.2
+}, {
+"color": Color(1, 1, 1, 1),
+"name": &"new_marker_3",
+"time": 3.0
+}, {
+"color": Color(1, 1, 1, 1),
+"name": &"new_marker",
+"time": 0.0
+}, {
+"color": Color(1, 1, 1, 1),
+"name": &"new_marker_4",
+"time": 3.5
+}]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 3, 3.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_khbdo"]
+_data = {
+&"RESET": SubResource("Animation_pfrp7"),
+&"life": SubResource("Animation_3w3rg")
+}
+
+[node name="Notification" type="PanelContainer" unique_id=254678414]
+modulate = Color(0, 0, 0, 0)
+offset_right = 40.0
+offset_bottom = 40.0
+size_flags_horizontal = 8
+mouse_filter = 2
+script = ExtResource("1_db016")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1315581325]
+layout_mode = 2
+size_flags_horizontal = 8
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Icon" type="TextureRect" parent="HBoxContainer" unique_id=66444322]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 8
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="HBoxContainer" unique_id=1627799728]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1715626120]
+libraries/ = SubResource("AnimationLibrary_khbdo")

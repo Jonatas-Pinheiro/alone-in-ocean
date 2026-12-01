@@ -7,6 +7,12 @@ class_name SurvivalPlayer
 const SERVER_ID := 1
 const MAX_PITCH := PI * 0.49
 
+# --- Água -------------------------------------------------------------------
+const WATER_SPEED_MULTIPLIER := 0.70
+const WATER_SINK_DISTANCE := 1.0
+const WATER_SINK_SPEED := 4.5
+const WATER_GRAVITY_MULTIPLIER := 1.0
+
 # --- Rede -------------------------------------------------------------------
 const INPUT_KEEPALIVE_TICKS := 6      # reenvia a entrada mesmo sem mudança (protege contra pacote perdido)
 const INPUT_EPSILON := 0.0005         # variação mínima de yaw/pitch para enviar
@@ -119,6 +125,11 @@ var grounded := true
 var gravity: float = ProjectSettings.get_setting(
 	"physics/3d/default_gravity"
 )
+
+# Estado da água. Atualizado pelo WaterArea somente na instância autoritativa.
+var _in_water := false
+var _water_target_y := 0.0
+var _water_rising := false
 
 @onready var camera: Camera3D = $Camera3D
 @onready var _collision_shape: CollisionShape3D = $CollisionShape3D
@@ -690,6 +701,25 @@ func _apply_input(
 
 
 # ---------------------------------------------------------------------------
+# ÁGUA
+# ---------------------------------------------------------------------------
+
+## Chamado pelo WaterArea quando o corpo entra ou sai do volume de água.
+## A física da água é local ao servidor e não precisa ser replicada.
+func set_in_water(value: bool) -> void:
+	if not _is_auth or _in_water == value:
+		return
+
+	_in_water = value
+	_water_rising = false
+
+	if _in_water:
+		_water_target_y = global_position.y - WATER_SINK_DISTANCE
+		# Descarta a velocidade vertical de entrada para controlar o afundamento.
+		velocity.y = 0.0
+
+
+# ---------------------------------------------------------------------------
 # FÍSICA: SOMENTE SERVIDOR
 # ---------------------------------------------------------------------------
 
@@ -714,6 +744,7 @@ func _simulate(delta: float) -> void:
 		and _in_move == Vector2.ZERO
 		and velocity.is_zero_approx()
 		and is_on_floor()
+		and not _in_water
 	)
 
 	if idle:
@@ -731,7 +762,22 @@ func _simulate(delta: float) -> void:
 	if camera.rotation.x != _in_pitch:
 		camera.rotation.x = _in_pitch
 
-	if not is_on_floor():
+	if _in_water:
+		if _jump_requested:
+			# No espaço, o jogador ganha impulso para subir pela água.
+			_water_rising = true
+			velocity.y = jump_velocity
+		elif _water_rising:
+			# Gravidade reduzida enquanto sobe dentro da água.
+			velocity.y -= gravity * WATER_GRAVITY_MULTIPLIER * delta
+		else:
+			# Afunda devagar até a distância definida e então fica estável.
+			var sink_remaining := global_position.y - _water_target_y
+			if sink_remaining > 0.01:
+				velocity.y = -minf(WATER_SINK_SPEED, sink_remaining / maxf(delta, 0.001))
+			else:
+				velocity.y = 0.0
+	elif not is_on_floor():
 		velocity.y -= gravity * delta
 
 	elif _jump_requested:
@@ -743,6 +789,8 @@ func _simulate(delta: float) -> void:
 	var wish := basis.x * _in_move.x + basis.z * _in_move.y
 	var step := acceleration * delta
 	var movement_speed := speed * (0.55 if _in_crouch else 1.0) * (1.5 if sprinting else 1.0)
+	if _in_water:
+		movement_speed *= WATER_SPEED_MULTIPLIER
 
 	velocity.x = move_toward(velocity.x, wish.x * movement_speed, step)
 	velocity.z = move_toward(velocity.z, wish.z * movement_speed, step)

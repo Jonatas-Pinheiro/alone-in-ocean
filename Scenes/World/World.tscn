@@ -1,20 +1,26 @@
-[gd_scene load_steps=19 format=3 uid="uid://bkddaxb4t2s34"]
+[gd_scene format=3 uid="uid://bkddaxb4t2s34"]
 
+[ext_resource type="PackedScene" uid="uid://ckhlnvr81qk5y" path="res://Assets/Models/Utilits/old_chest.glb" id="2_0phyg"]
 [ext_resource type="Texture2D" uid="uid://cxk30r2hno2jx" path="res://kenney_pattern-pack/Vector/pattern_83.svg" id="2_27jhl"]
 [ext_resource type="PackedScene" uid="uid://btuc8j4krgst" path="res://Scenes/Building/Pieces/Floor.tscn" id="2_ouhkt"]
 [ext_resource type="Script" uid="uid://d2jhj181tsnqb" path="res://Scripts/Multiplayer/network_manager.gd" id="4_5jr8x"]
 [ext_resource type="PackedScene" uid="uid://61i4l7kx381y" path="res://demo.tscn" id="5_87yka"]
-[ext_resource type="Texture2D" uid="uid://442dv505vhfn" path="res://kenney_skyboxes/Skyboxes/skybox-day.png" id="5_hveh7"]
+[ext_resource type="Texture2D" uid="uid://b6g0giljmdv0y" path="res://Assets/KayKit/Adventurers/Characters/gltf/sky_44_2k.png" id="6_nfd2q"]
 [ext_resource type="PackedScene" uid="uid://c5ycl7x7quuvj" path="res://Assets/Models/Character/Male/free_tung_tung_tung_tung_sahur.glb" id="8_kjd5s"]
-[ext_resource type="Script" path="res://Scenes/Building/BuildingKitBootstrap.gd" id="9_p7pgw"]
-[ext_resource type="Script" path="res://Scripts/Multiplayer/building_network.gd" id="10_building_network"]
-[ext_resource type="Script" path="res://Scripts/Survival/survival_manager.gd" id="11_survival"]
-[ext_resource type="Script" path="res://Scripts/World/day_night_cycle.gd" id="13_day_night_cycle"]
+[ext_resource type="Script" uid="uid://bbyetoosah5wq" path="res://Scripts/Player/water_area.gd" id="9_nfd2q"]
+[ext_resource type="Script" uid="uid://1aes5q4glsj2" path="res://Scenes/Building/BuildingKitBootstrap.gd" id="9_p7pgw"]
+[ext_resource type="Script" uid="uid://da30pxtnl40la" path="res://Scripts/Multiplayer/building_network.gd" id="10_building_network"]
+[ext_resource type="Script" uid="uid://raafv4yia2ts" path="res://Scripts/Survival/survival_manager.gd" id="11_survival"]
+[ext_resource type="PackedScene" uid="uid://1suw4texbp5s" path="res://Scenes/UI/MobileControls.tscn" id="13_lp0bp"]
+[ext_resource type="PackedScene" uid="uid://ddyqtwx8opi4c" path="res://Scenes/UI/HUD.tscn" id="13_x5sp8"]
 [ext_resource type="Material" uid="uid://vupq4xdw4cs4" path="res://water_material.tres" id="15_water"]
-[ext_resource type="Script" path="res://Scripts/World/raft_sway.gd" id="16_raft_sway"]
+[ext_resource type="PackedScene" uid="uid://0qw7xjlypytq" path="res://Scenes/UI/Notification.tscn" id="16_liy54"]
+[ext_resource type="Shader" uid="uid://bg4abjioov5ct" path="res://shaders/toon_water_texture.gdshader" id="16_nfd2q"]
+[ext_resource type="Script" uid="uid://brar3m87jxpu" path="res://Scripts/World/raft_sway.gd" id="16_raft_sway"]
+[ext_resource type="Texture2D" uid="uid://boe121qiswi8m" path="res://shaders/water_blobs.png" id="17_liy54"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_kfx5d"]
-panorama = ExtResource("5_hveh7")
+panorama = ExtResource("6_nfd2q")
 
 [sub_resource type="Sky" id="Sky_g7jgj"]
 sky_material = SubResource("PanoramaSkyMaterial_kfx5d")
@@ -34,18 +40,44 @@ size = Vector2(600, 600)
 subdivide_width = 31
 subdivide_depth = 31
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_water_surface"]
-size = Vector3(600, 0.2, 600)
+[sub_resource type="BoxShape3D" id="BoxShape3D_f5ye2"]
+size = Vector3(202, 50, 202)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kfx5d"]
+render_priority = 0
+shader = ExtResource("16_nfd2q")
+shader_parameter/blob_tex = ExtResource("17_liy54")
+shader_parameter/base_color = Color(0.15, 0.5, 0.8, 0.85)
+shader_parameter/mid_color = Color(0.3, 0.7, 0.92, 0.85)
+shader_parameter/light_color = Color(0.43529412, 0.7647059, 0.9098039, 1)
+shader_parameter/foam_color = Color(1, 1, 1, 0.95)
+shader_parameter/scale_a = 0.60000002780148
+shader_parameter/scale_b = 0.40000001830148
+shader_parameter/flow_a = Vector2(0.015, 0.005)
+shader_parameter/flow_b = Vector2(-0.01, 0.012)
+shader_parameter/mid_threshold = 0.800000038
+shader_parameter/light_threshold = 1.550000073625
+shader_parameter/foam_width = 0.05
+shader_parameter/foam_wobble = 0.02
+shader_parameter/foam_wobble_freq = 30.0
+shader_parameter/foam_speed = 1.5
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_g7jgj"]
+material = SubResource("ShaderMaterial_kfx5d")
+size = Vector2(100, 100)
 
 [node name="World" type="Node3D" unique_id=1755778135]
 script = ExtResource("16_raft_sway")
+
+[node name="Sketchfab_Scene" parent="." unique_id=60439194 instance=ExtResource("2_0phyg")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0.607872, -1.0397325)
 
 [node name="Floor" parent="." unique_id=439801327 instance=ExtResource("2_ouhkt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1472133621]
-transform = Transform3D(-0.87374955, 0.27785662, -0.39919606, -0.06142996, 0.7511393, 0.6572795, 0.48248124, 0.5988203, -0.6392389, 0, 0, 0)
-light_energy = 3.027
+transform = Transform3D(-0.9137343, 0.12237852, -0.20373312, -0.06424113, 0.33082998, 0.33544824, 0.5045607, 0.263743, -0.326241, 0, 0, 0)
+shadow_enabled = true
 
 [node name="NetworkManager" type="Node" parent="." unique_id=982998791]
 script = ExtResource("4_5jr8x")
@@ -58,36 +90,56 @@ environment = SubResource("Environment_f5ye2")
 
 [node name="Agua" type="MeshInstance3D" parent="." unique_id=606342053]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.007284403, 0.014441967, 0.0064120293)
-visible = true
 mesh = SubResource("PlaneMesh_f5ye2")
 surface_material_override/0 = ExtResource("15_water")
 
-[node name="WaterCollision" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.007284403, 0.014441967, 0.0064120293)
-collision_layer = 4
-collision_mask = 0
+[node name="WaterArea" type="Area3D" parent="Agua" unique_id=1549857705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -25, 0)
+collision_mask = 7
+script = ExtResource("9_nfd2q")
 
-[node name="WaterSurfaceCollider" type="CollisionShape3D" parent="WaterCollision"]
-position = Vector3(0, -0.1, 0)
-shape = SubResource("BoxShape3D_water_surface")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Agua/WaterArea" unique_id=407980756]
+shape = SubResource("BoxShape3D_f5ye2")
 
 [node name="Demo" parent="." unique_id=1513367113 instance=ExtResource("5_87yka")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
 visible = false
 
 [node name="TungTungSahur" parent="." unique_id=309947954 instance=ExtResource("8_kjd5s")]
-transform = Transform3D(15.130408, 0, 0, 0, 8.07906, 0, 0, 0, 1, -0.9554572, 0, -43.848854)
+transform = Transform3D(-10.313397, 0, 0, 0, 8.07906, 0, 0, 0, 13.217782, -0.8964071, 32.76828, -15.774916)
 
 [node name="BuildingKitSetup" type="Node3D" parent="." unique_id=86097153]
 script = ExtResource("9_p7pgw")
 
-[node name="PickupSpawner" type="MultiplayerSpawner" parent="."]
+[node name="PickupSpawner" type="MultiplayerSpawner" parent="." unique_id=1300536987]
 spawn_path = NodePath("..")
-spawnable_scenes = PackedStringArray("res://Scenes/Survival/SalvagePickup.tscn")
 
-[node name="SurvivalManager" type="Node3D" parent="." node_paths=PackedStringArray("raft_root")]
+[node name="SurvivalManager" type="Node3D" parent="." unique_id=1740182131 node_paths=PackedStringArray("raft_root", "notification_parent")]
 script = ExtResource("11_survival")
 raft_root = NodePath("../Floor")
+notification_parent = NodePath("../UILayer/HUD/Notification")
 
-[node name="DayNightCycle" type="Node" parent="."]
-script = ExtResource("13_day_night_cycle")
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=1445507687]
+
+[node name="MobileControls" parent="UILayer" unique_id=395521148 instance=ExtResource("13_lp0bp")]
+
+[node name="HUD" parent="UILayer" unique_id=499275454 instance=ExtResource("13_x5sp8")]
+
+[node name="Notification" parent="UILayer/HUD" unique_id=254678414 instance=ExtResource("16_liy54")]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -28.0
+offset_right = 0.0
+offset_bottom = 28.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="AGUA CARTUNESCA" type="MeshInstance3D" parent="." unique_id=1962368512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62996376, 0.17819762, 0.17754245)
+visible = false
+mesh = SubResource("PlaneMesh_g7jgj")
